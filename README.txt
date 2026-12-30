@@ -14,6 +14,15 @@ as the root of a static Vercel project. HTTPS is needed for browser app install
 and service worker support. The page can also be opened as a local file, but
 PWA installation and cloud sign-in need a hosted origin.
 
+GitHub and Vercel
+-----------------
+
+The standalone repository is https://github.com/Vscoderyash/SiteTube. To host
+it, import that repository in Vercel as a project named `sitetube`. Use the
+repository root, choose the Other framework preset, and leave the build command
+empty; the HTML, manifest, icons, and service worker are static files at the
+repository root. Vercel provides HTTPS automatically for the deployment.
+
 Add websites
 ------------
 
