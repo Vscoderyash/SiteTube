@@ -1,4 +1,6 @@
-window.SITETUBE_CONFIG = {
-  url: 'https://YOUR_PROJECT.supabase.co',
-  anonKey: 'YOUR_SUPABASE_PUBLIC_ANON_KEY'
+window.SITETUBE_FIREBASE_CONFIG = {
+  apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
+  authDomain: 'YOUR_PROJECT.firebaseapp.com',
+  projectId: 'YOUR_PROJECT_ID',
+  appId: 'YOUR_FIREBASE_WEB_APP_ID'
 };

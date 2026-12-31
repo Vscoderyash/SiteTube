@@ -1,6 +1,8 @@
-// Optional browser-safe Supabase project settings. Use the anon/public key only.
-// Never put a Supabase service_role/secret key in this file.
-window.SITETUBE_CONFIG = {
-  url: '',       // e.g. https://your-project.supabase.co
-  anonKey: ''    // Supabase publishable or anon key
+// Optional Firebase web app settings. These are public identifiers, not secrets.
+// Never put service account credentials or private keys in this browser file.
+window.SITETUBE_FIREBASE_CONFIG = {
+  apiKey: '',
+  authDomain: '',
+  projectId: '',
+  appId: ''
 };

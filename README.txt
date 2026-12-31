@@ -37,28 +37,27 @@ an existing link's details.
 Local storage and existing saved sites
 --------------------------------------
 
-Without Supabase settings, your list is stored in this browser's local storage
+Without Firebase settings, your list is stored in this browser's local storage
 under `sitetube.sites.v1`. This app is a new, separate SiteTube project and does
 not overwrite the JARVIS app or its browser storage. Export an existing JSON
 list and import it here to carry sites into SiteTube.
 
-Supabase accounts and shared search
+Firebase accounts and shared search
 -----------------------------------
 
-1. Create a Supabase project and run `setup.sql` in its SQL editor. The SQL is
-   safe to run again: it creates the SiteTube table if missing, adds missing
-   fields, and updates row policies without dropping data.
-2. Copy `config.example.js` to `config.js` (or edit the supplied `config.js`).
-   Set the project URL and the public anon/publishable key.
-3. In Supabase Authentication, enable email/password sign-in and set the site
-   URL plus allowed redirect URLs for your hosted SiteTube address.
+1. In Firebase Console, create a project, add a Web app, enable Email/Password
+   under Authentication, and create a Firestore database.
+2. Publish the rules in `firestore.rules` under Firestore Database → Rules.
+   Signed-in users can search shared sites. Each account can add, edit, and
+   delete only documents whose `ownerId` matches its Firebase user ID.
+3. Copy the Web app's `apiKey`, `authDomain`, `projectId`, and `appId` into
+   `config.js`. Never put a service account JSON file or private key in the
+   website.
+4. Add `sitetube.vercel.app` to Firebase Authentication's authorized domains.
 
-Only the public anon/publishable key belongs in `config.js`. Never use or
-publish a Supabase service_role/secret key. Signed-in users can search shared
-sites. Row-level security permits each account to add, edit, and delete only
-rows whose `user_id` matches that account. Logged-out users keep using their
-browser's local list.
-
+The Firebase browser SDK loads only after valid settings are present. Until
+then, saving, searching, editing, and backups work locally without an account.
+Signing in merges this browser's saved links with the shared Firestore list.
 Previews and safety
 ------------------
 
@@ -71,5 +70,5 @@ Install the app
 ---------------
 
 When hosted over HTTPS, supported browsers can install SiteTube from their
-browser menu. The service worker caches the app shell. Cloud access and remote
+browser menu. The service worker caches the app shell. Firebase access and remote
 website previews still need an internet connection.

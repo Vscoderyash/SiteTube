@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validSite(data) {
+      return data.keys().hasAll(['ownerId', 'url', 'name', 'description', 'category', 'favorite', 'views', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'url', 'name', 'description', 'category', 'favorite', 'views', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() <= 128
+        && data.url is string && data.url.size() <= 2048
+        && (data.url.matches('https://.*') || data.url.matches('http://.*'))
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.description is string && data.description.size() <= 500
+        && data.category is string && data.category.size() <= 60
+        && data.favorite is bool
+        && data.views is int && data.views >= 0 && data.views <= 1000000000
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.updatedAt is string && data.updatedAt.size() <= 40;
+    }
+    match /sitetube_websites/{siteId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && validSite(request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validSite(request.resource.data);
+      allow delete: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+    }
+  }
+}
